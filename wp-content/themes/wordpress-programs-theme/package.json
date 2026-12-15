@@ -1,0 +1,21 @@
+{
+  "name": "university-programs-theme",
+  "version": "1.0.0",
+  "description": "WordPress theme with React admin metabox",
+  "scripts": {
+    "build": "wp-scripts build src/admin-metabox/index.js --output-path=build",
+    "start": "wp-scripts start src/admin-metabox/index.js --output-path=build"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^26.0.0"
+  },
+  "dependencies": {
+    "@wordpress/element": "^6.0.0",
+    "@wordpress/components": "^25.0.0",
+    "@wordpress/api-fetch": "^7.0.0",
+    "@wordpress/i18n": "^5.0.0",
+    "@wordpress/data": "^9.0.0"
+  },
+  "author": "Developer",
+  "license": "GPL-2.0-or-later"
+}
