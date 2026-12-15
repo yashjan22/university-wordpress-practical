@@ -18,7 +18,23 @@ function university_programs_configure_smtp( $phpmailer ) {
 }
 add_action( 'phpmailer_init', 'university_programs_configure_smtp' );
 
+function university_programs_smtp_from_email( $from_email ) {
+	return defined( 'UNIVERSITY_SMTP_USER' ) && is_email( UNIVERSITY_SMTP_USER ) ? UNIVERSITY_SMTP_USER : $from_email;
+}
+add_filter( 'wp_mail_from', 'university_programs_smtp_from_email' );
+
+function university_programs_smtp_from_name( $from_name ) {
+	return defined( 'UNIVERSITY_SMTP_USER' ) && is_email( UNIVERSITY_SMTP_USER ) ? 'University of Aberdeen Mumbai' : $from_name;
+}
+add_filter( 'wp_mail_from_name', 'university_programs_smtp_from_name' );
+
 function university_programs_register_interest_route() {
+	register_rest_route( 'programs/v1', '/interest/nonce', array(
+		'methods'             => WP_REST_Server::READABLE,
+		'callback'            => 'university_programs_interest_nonce',
+		'permission_callback' => '__return_true',
+	) );
+
     register_rest_route( 'programs/v1', '/interest', array(
         'methods'             => WP_REST_Server::CREATABLE,
         'callback'            => 'university_programs_submit_interest',
@@ -26,6 +42,12 @@ function university_programs_register_interest_route() {
     ) );
 }
 add_action( 'rest_api_init', 'university_programs_register_interest_route' );
+
+function university_programs_interest_nonce() {
+	$response = rest_ensure_response( array( 'nonce' => wp_create_nonce( 'university_interest_form' ) ) );
+	$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
+	return $response;
+}
 
 function university_programs_submit_interest( WP_REST_Request $request ) {
     $nonce = sanitize_text_field( (string) $request->get_param( 'nonce' ) );
