@@ -1,0 +1,147 @@
+/* Admin Metabox Styles */
+.program-metabox {
+    padding: 15px;
+    background: #fff;
+}
+
+.program-metabox-fields {
+    margin-bottom: 20px;
+}
+
+.program-metabox-fields .components-base-control {
+    margin-bottom: 15px;
+}
+
+/* Content Sections */
+.content-sections-wrapper {
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.content-sections-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.content-sections-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.no-sections {
+    color: #666;
+    font-style: italic;
+    padding: 20px;
+    background: #f9f9f9;
+    border: 1px dashed #ddd;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Section Panel */
+.content-section-panel {
+    margin-bottom: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.content-section-panel .components-panel__body {
+    border: none;
+}
+
+.content-section-panel .components-panel__body-title {
+    background: #f5f5f5;
+}
+
+.content-section-panel .components-panel__body.is-opened .components-panel__body-title {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Section Controls */
+.section-controls {
+    padding: 10px 0;
+}
+
+.section-controls .components-base-control {
+    margin-bottom: 12px;
+}
+
+/* Image Field */
+.image-field {
+    margin-bottom: 12px;
+}
+
+.image-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.image-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 4px;
+}
+
+.image-preview img {
+    max-width: 100px;
+    max-height: 80px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Section Actions */
+.section-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* Metabox Footer */
+.metabox-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.metabox-footer .message {
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.metabox-footer .message.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.metabox-footer .message.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .content-sections-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .section-actions {
+        flex-wrap: wrap;
+    }
+}

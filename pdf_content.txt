@@ -1,0 +1,302 @@
+--- PAGE 1 ---
+WordPress Practical Test 
+Programs Module: CPT, React Admin UI, Routing, Interactivity API & Click Tracking 
+ 
+Item Detail 
+Time 8 hours 
+Submission Git repository link, DB/WXR export(If applied), README 
+ 
+Overview 
+Convert the provided Figma design into a fully responsive WordPress website and Build a 
+Programs module for WordPress: a custom post type with a taxonomy, a custom React-based 
+admin UI, custom frontend routing, a reusable program card, a detail page, an Interactivity API 
+filter, and click-event tracking written to a log file. 
+Ground Rules 
+• No third-party plugins (no ACF, CMB2, Elementor, etc.). Custom code only. 
+• No third-party or no custom plugins. 
+• Use a block theme or classic theme, whichever you are comfortable with. Explain your 
+choice in the README. 
+• Follow WordPress coding standards. Sanitize input, escape output, and use nonces and 
+capability checks wherever needed. 
+• Avoid query_posts(), hardcoded URLs or IDs, and jQuery on the frontend. 
+• AI tools are allowed but must be disclosed. 
+• Submissions that do not follow the Git workflow below will not be reviewed. 
+Git Workflow (Compulsory) 
+main  ->  uat -> dev  ->  feature/* 
+1. Start with a repo containing only main. 
+2. Create uat from main. 
+3. Create dev from uat. 
+4. Create your feature branch from dev, e.g. feature/programs-module. You may use 
+several feature branches (e.g. feature/cpt-setup, feature/admin-ui, feature/frontend, 
+feature/tracking), and each must branch from dev. 
+5. Do all work locally in the feature branch(es). Do not commit directly to dev or uat or 
+main. 
+6. When the work is done, push the feature branch and open a PR: feature/* -> dev. 
+7. After task completed, open a PR: dev -> uat and uat -> main. 
+Rules 
+WordPress Practical Test  |  Page 1 
+
+--- PAGE 2 ---
+• No direct commits or pushes to main or uat or dev. Changes reach them only through 
+PRs. 
+• Skipping a step (e.g. feature -> main directly) is not allowed. 
+• Commit messages must be meaningful and follow a consistent format, e.g. "feat: add 
+program CPT and taxonomy", "fix: flush rewrite rules on activation". 
+• Commits should be small and logical. A single "final commit" with everything is not 
+acceptable. 
+• Do not commit node_modules/ or log files. Include a proper .gitignore. Always commit 
+build/ only if you state that in the README. 
+• Each PR needs a title and a short description covering what changed, how to test it, and 
+any known limitations. 
+ 
+Note: Code moves upward through PRs: feature → dev → uat → main 
+Figma Design 
+University Website (Figma) 
+The Figma file contains four things: the Home page, related programs screen and programs 
+for, Lead form popup, Thank you alert. Build all four. 
+1. Home page: build it to match the desktop design. 
+2. Related program screen : build it to match the desktop design. 
+3. Lead form Popup: build the lead form popup from the design. 
+4. Thank You screen 
+Task 1: Task Understanding (before you code) 
+Before writing any code, read this whole document and send us a short Task Understanding 
+explanation video & document. Also add a written summary to your repository as 
+TASK-UNDERSTANDING.md.  
+Your document must cover: 
+• Summary: what you are going to build, in your own words (5 to 8 lines). 
+• Task breakdown: list the pieces of work with a time estimate for each, and the order you will 
+do them in. 
+• Architecture: what goes in the theme, and your planned folder structure. 
+• Technical approach: in a few lines each,(a) how you will build (b) data tracking and (c) the 
+Interactivity API usage. 
+• Assumptions: anything that is not clear in this brief and the decision you made about it. 
+• Questions: anything you want us to confirm. If we have not replied by the time you need the 
+answer, go ahead with your stated assumption. 
+• Risks: what could take longer than planned, and what you would cut first if time runs short. 
+What we look for in Task 1: a correct reading of the brief, a realistic plan, sensible theme 
+separation, and spotting unclear points early. At the end, add a short "Plan vs Actual" note in your 
+README explaining what changed from your plan and why(If applied). 
+WordPress Practical Test  |  Page 2 
+
+--- PAGE 3 ---
+Task 2: Content Structure 
+1. Register a CPT program (label: Programs) with the public rewrite slug programmes. 
+2. Register a hierarchical taxonomy program-type for this CPT. 
+3. Create the terms Undergraduate and Postgraduate. 
+4. Add at least 10 programs, with 5 in each program type. Every program needs a 
+featured image, a title, and meta values. 
+Task 3: Custom Fields (Backend) 
+Register the meta with register_post_meta() and show_in_rest => true. 
+Field Type 
+Academic Year text (e.g. 2025-26) 
+Duration text (e.g. 3 Years) 
+Content Sections (repeater) array of objects: title, description, optional image 
+ 
+Backend UI requirements 
+• Build the metabox/panel UI with @wordpress/element (React), compiled with 
+@wordpress/scripts. 
+• No default WP admin-looking fields. Use a custom-styled UI (your own CSS, clean 
+spacing, cards, proper states). 
+• The repeater must support add, remove, reorder (drag or up/down), and 
+collapse/expand rows. 
+• Use the media library for the repeater image via wp.media or MediaUpload. 
+• Validate and sanitize on save, and protect the save with a nonce and capability check. 
+Task 4: Frontend Routing 
+URL Output 
+/programmes All programs, grouped and ordered by program type (with a 
+heading per type) 
+/programmes/undergraduate Only Undergraduate programs 
+/programmes/postgraduate Only Postgraduate programs 
+/programmes/{program-slug} Single program detail page 
+ 
+• Add custom rewrite rules so these URLs work, with no 404s and no slug conflicts. 
+• Flush rewrites on activation, and make sure the term archive and single URLs don't 
+collide. 
+• The page title and breadcrumbs should reflect the current context. 
+WordPress Practical Test  |  Page 3 
+
+--- PAGE 4 ---
+Task 5: Reusable Program Card 
+• One reusable component (template part, get_template_part() with args, or a dynamic 
+block/render callback). 
+• The card displays only: 
+– Image 
+– Program name (title) 
+– Academic year (meta) 
+– Duration (meta) 
+• It must be usable on any page, for example through a shortcode-free helper function or a 
+block with attributes such as post_id. 
+• It must be responsive (grid: 3 / 2 / 1 columns) and accessible (alt text, semantic HTML, 
+focus states). 
+Task 6: Program Detail Page 
+Display in a clean, well-designed layout: 
+• Featured image, title, program type (linked to its archive), academic year, and duration 
+• Main content 
+• The repeater content sections rendered dynamically 
+• A "Back to programmes" link 
+• An "Apply now" link and an "Enquire now" button (the button can open a simple modal or 
+toggle a form section; it mainly exists as a trackable element) 
+Task 7: Interactivity API (Frontend) 
+• Use the WordPress Interactivity API (data-wp-interactive, data-wp-on--click, data-wp-bind, 
+store()), with no jQuery. 
+• Add a filter bar on /programmes (All / Undergraduate / Postgraduate) that filters the 
+cards without a page reload. It should update the URL (history.pushState) and fall back 
+to working links without JS. 
+• Add a loading state and an empty state. 
+• Bonus: fetch via the REST API rather than pre-rendering everything. 
+Task 8: Click Tracking (Data Layer + Log File) 
+Every clickable entity must carry a data-track attribute containing a JSON click-event payload. 
+When the element is clicked, the payload is sent to the server and written to a log file. 
+8.1 Payload format 
+Link 
+{ 
+  "type": "click", 
+  "event": "link", 
+  "link": { "label": "apply-now" }, 
+  "content_data": { 
+WordPress Practical Test  |  Page 4 
+
+--- PAGE 5 ---
+    "sectionName": "programme-overview", 
+    "uiComponent": "componentLink" 
+  } 
+} 
+Button (the event value changes, and the label object is keyed "button") 
+{ 
+  "type": "click", 
+  "event": "button", 
+  "button": { "label": "open-enquiry-form" }, 
+  "content_data": { 
+    "sectionName": "programme-overview", 
+    "uiComponent": "componentButton" 
+  } 
+} 
+8.2 Injecting it safely in PHP 
+Build the payload as a PHP array, then encode and escape it with esc_attr( wp_json_encode( ... ) 
+). Do not build JSON by string concatenation. 
+Link example 
+<?php 
+$tracking_data = array( 
+'type'         => 'click', 
+'event'        => 'link', 
+'link'         => array( 
+'label' => 'apply-now', 
+), 
+'content_data' => array( 
+'sectionName' => 'programme-overview', 
+'uiComponent' => 'componentLink', 
+), 
+); 
+?> 
+  
+<a 
+href="<?php echo esc_url( $cta_url ); ?>" 
+data-track="<?php echo esc_attr( wp_json_encode( $tracking_data ) ); ?>" 
+> 
+Apply now 
+</a> 
+Button example 
+<?php 
+$tracking_data = array( 
+'type'         => 'click', 
+'event'        => 'button', 
+'button'       => array( 
+'label' => 'open-enquiry-form', 
+), 
+'content_data' => array( 
+'sectionName' => 'programme-overview', 
+'uiComponent' => 'componentButton', 
+), 
+); 
+?> 
+  
+<button 
+type="button" 
+WordPress Practical Test  |  Page 5 
+
+--- PAGE 6 ---
+data-track="<?php echo esc_attr( wp_json_encode( $tracking_data ) ); ?>" 
+> 
+Enquire now 
+</button> 
+8.3 Requirements 
+Reusable helper 
+• Create one PHP helper (e.g. program_track_attr( $event, $label, $section, $component )) that 
+builds, encodes, and escapes the payload, so templates do not repeat the array code. 
+• Use the helper everywhere. Do not hand-write data-track in multiple templates. 
+Elements that must be tracked 
+• Program card link 
+• Filter bar items (All / Undergraduate / Postgraduate) 
+• Breadcrumb links 
+• Program type link on the detail page 
+• "Back to programmes" link 
+• "Apply now" link 
+• "Enquire now" button 
+Use sensible, consistent values for label, sectionName, and uiComponent (e.g. 
+programme-listing, programme-overview, componentCard, componentLink, componentButton). 
+Frontend behaviour 
+5. Listen for clicks using the Interactivity API or a small vanilla JS module (no jQuery). 
+Event delegation is preferred over binding one listener per element. 
+6. On click, find the closest [data-track] element, JSON.parse the value inside try/catch, and 
+ignore invalid JSON without throwing errors. 
+7. Send the payload to the server with navigator.sendBeacon() or fetch() with keepalive: true, 
+so tracking is not lost when a link navigates away. 
+8. Tracking must never block or delay navigation, and a failed request must not break 
+the page. 
+9. Tracking must work for dynamically rendered cards (after the filter updates the list) 
+without re-binding. 
+Server side (log file) 
+8. Register a REST route (e.g. POST /wp-json/programs/v1/track) that receives the payload. 
+9. Validate the payload strictly: 
+  type must be "click" 
+  event must be one of an allowed list ("link", "button") 
+  label must be a short sanitized slug 
+  content_data fields must be sanitized strings 
+  Reject oversized or malformed bodies with an appropriate HTTP status 
+  Drop unknown keys 
+10. Set an explicit permission_callback. If the route is public, explain in the README why and 
+what protects it (for example a REST nonce, rate limiting, or strict validation). 
+11. Write each event as one JSON line (JSON Lines format) to a log file, with extra fields 
+added by the server: 
+WordPress Practical Test  |  Page 6 
+
+--- PAGE 7 ---
+{"timestamp":"2026-10-01T10:15:30+00:00","page_url":"/programmes/undergraduate","payload":{"type":"click","ev
+ent":"link","link":{"label":"apply-now"},"content_data":{"sectionName":"programme-overview","uiComponent":"comp
+onentLink"}}} 
+• Store the log in a non-public location (outside the web root if possible, or in 
+wp-content/uploads/ with a deny rule and an index.php). Create the directory 
+automatically if missing. 
+• Use file locking (LOCK_EX) when appending, and handle write failures gracefully. 
+• Use daily log files (e.g. tracking-2026-10-01.log). 
+• Do not log sensitive personal data (no full IP address, emails, or cookies). 
+• Make the log path filterable (apply_filters). 
+• Log file should be inside the ‘uploads/logs/’ with name data-track.log 
+• Share log file externally with other deliverables. It should not be there in git repo. 
+Bonus (Optional) 
+• Transient/object caching for queries 
+• Schema markup (JSON-LD) on the detail page 
+• Basic unit or e2e test (for example, a test of the tracking helper or endpoint validation) 
+• WP-CLI command or seeder to generate the 10 sample programs 
+• Log rotation or automatic cleanup of logs older than 30 days using WP-Cron 
+Deliverables 
+1. Video recording of explaining task understanding 
+2. Source code (theme, including src/ and build/) 
+3. DB export or WXR export of the sample data(If added) 
+4. README covering setup, build steps, folder structure, where the tracking log is stored, 
+and decisions made 
+5. A sample of 10 or more log lines (pasted in the README) showing tracked events from 
+different elements 
+6. Git public repo link (GitHub/GitLab/Bitbucket) with main,uat, dev, and the feature 
+branch(es) visible, plus all merged PRs (feature -> dev, dev -> uat, uat->main).  
+7. Task preview link of the web page made using Figma(If possible) 
+8. A short "Git workflow" note in the README describing the branches and PRs you 
+created 
+9. Share a document of AI prompts if you have used any AI tools, including the name of the 
+tool used 
+ 
+ 
+---------------- END OF TASK ---------------- 
+ 
+WordPress Practical Test  |  Page 7 
+
