@@ -6,7 +6,7 @@
  */
 
 // Define theme version
-define( 'UNIVERSITY_PROGRAMS_VERSION', '1.0.0' );
+define( 'UNIVERSITY_PROGRAMS_VERSION', '1.0.1' );
 
 // Theme setup
 function university_programs_setup() {
@@ -53,6 +53,7 @@ function university_programs_scripts() {
         wp_enqueue_script( 'university-programs-interest-form', get_template_directory_uri() . '/assets/js/interest-form.js', array(), UNIVERSITY_PROGRAMS_VERSION, true );
         wp_localize_script( 'university-programs-interest-form', 'universityInterestFormData', array(
             'endpoint' => esc_url_raw( rest_url( 'programs/v1/interest' ) ),
+            'nonceEndpoint' => esc_url_raw( rest_url( 'programs/v1/interest/nonce' ) ),
             'nonce'    => wp_create_nonce( 'university_interest_form' ),
         ) );
     }
